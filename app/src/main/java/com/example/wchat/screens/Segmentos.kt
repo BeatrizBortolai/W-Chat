@@ -85,7 +85,7 @@ private fun ListaDeSegmentosComSecoes(
             items(meusSegmentos) { tipoDeSegmento ->
                 val dadosDoSegmento = uiState.todosOsSegmentos.find { it.id == tipoDeSegmento.name }
                 val contagemParticipantes = dadosDoSegmento?.participantesIds?.size ?: 0
-                val contagemMsgsNaoLidas = contagensNaoLidas[tipoDeSegmento.name] ?: 0
+                val contagemMsgsNaoLidas = contagensNaoLidas["segmentos_${tipoDeSegmento.name}"] ?: 0
 
                 SegmentoItem(
                     nome = tipoDeSegmento.nomeExibicao,
@@ -114,7 +114,7 @@ private fun ListaDeSegmentosComSecoes(
             items(outrosSegmentos) { tipoDeSegmento ->
                 val dadosDoSegmento = uiState.todosOsSegmentos.find { it.id == tipoDeSegmento.name }
                 val contagemParticipantes = dadosDoSegmento?.participantesIds?.size ?: 0
-                val contagemMsgsNaoLidas = contagensNaoLidas[tipoDeSegmento.name] ?: 0
+                val contagemMsgsNaoLidas = contagensNaoLidas["segmentos_${tipoDeSegmento.name}"] ?: 0
 
                 SegmentoItem(
                     nome = tipoDeSegmento.nomeExibicao,

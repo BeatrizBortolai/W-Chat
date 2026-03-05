@@ -82,7 +82,7 @@ private fun ListaDeGruposComSecoes(
             item {
                 val dadosDoGrupo = uiState.todosOsGrupos.find { it.id == meuGrupo.name }
                 val contagemParticipantes = dadosDoGrupo?.participantesIds?.size ?: 0
-                val contagemMsgsNaoLidas = contagensNaoLidas[meuGrupo.name] ?: 0
+                val contagemMsgsNaoLidas = contagensNaoLidas["grupos_${meuGrupo.name}"] ?: 0
 
                 GrupoItem(
                     nome = meuGrupo.nomeExibicao,
@@ -102,7 +102,7 @@ private fun ListaDeGruposComSecoes(
             items(outrosGrupos) { tipoDeGrupo ->
                 val dadosDoGrupo = uiState.todosOsGrupos.find { it.id == tipoDeGrupo.name }
                 val contagemParticipantes = dadosDoGrupo?.participantesIds?.size ?: 0
-                val contagemMsgsNaoLidas = contagensNaoLidas[tipoDeGrupo.name] ?: 0
+                val contagemMsgsNaoLidas = contagensNaoLidas["grupos_${tipoDeGrupo.name}"] ?: 0
 
                 GrupoItem(
                     nome = tipoDeGrupo.nomeExibicao,

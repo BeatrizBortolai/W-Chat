@@ -57,9 +57,14 @@ class ConversasViewModel : ViewModel() {
                                 val naoSouORemetente = mensagem.remetenteId != usuarioId
 
                                 if (euNaoLi && naoSouORemetente) {
-                                    val chatId = doc.reference.parent.parent?.id
-                                    if (chatId != null) {
-                                        contagens[chatId] = (contagens[chatId] ?: 0) + 1
+                                    val parentDoc = doc.reference.parent.parent
+                                    val collectionName = parentDoc?.parent?.id // "grupos", "segmentos" ou "chats1a1"
+                                    val chatId = parentDoc?.id
+
+                                    if (collectionName != null && chatId != null) {
+                                        // Cria uma chave única combinando a coleção e o ID
+                                        val chaveUnica = "${collectionName}_$chatId"
+                                        contagens[chaveUnica] = (contagens[chaveUnica] ?: 0) + 1
                                     }
                                 }
                             }
